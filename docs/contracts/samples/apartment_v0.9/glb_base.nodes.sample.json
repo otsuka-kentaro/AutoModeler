@@ -1,0 +1,96 @@
+[
+  {
+    "node_name": "NODE_FLOOR_LIVING",
+    "mesh": "MESH_FLOOR_LIVING",
+    "extras": {
+      "vk_contract": {
+        "schema_version": "0.9.0",
+        "stable_id": "FLO_LIVING",
+        "category": "floor",
+        "subtype": "interior_floor",
+        "tags": ["ops_target"],
+        "unit_context": {"linear": "meter", "angular": "degree"},
+        "axes": {"up": "+Y", "forward": "+Z", "handedness": "right"},
+        "host_level_id": "LVL_00",
+        "metrics": {
+          "area_m2": 28.5,
+          "thickness_m": 0.05
+        }
+      }
+    }
+  },
+  {
+    "node_name": "NODE_WALL_PARTITION",
+    "mesh": "MESH_WALL_PARTITION",
+    "extras": {
+      "vk_contract": {
+        "schema_version": "0.9.0",
+        "stable_id": "WAL_PARTITION",
+        "category": "wall",
+        "subtype": "interior_partition",
+        "tags": ["ops_target", "interior"],
+        "unit_context": {"linear": "meter", "angular": "degree"},
+        "axes": {"up": "+Y", "forward": "+Z", "handedness": "right"},
+        "host_level_id": "LVL_00",
+        "source_refs": [{"type": "ifc_guid", "value": "2Gl4jXyHd"}],
+        "metrics": {
+          "length_m": 3.5,
+          "height_m": 2.6,
+          "thickness_m": 0.09
+        }
+      }
+    }
+  },
+  {
+    "node_name": "NODE_DOOR_BED",
+    "mesh": "MESH_DOOR_BED",
+    "extras": {
+      "vk_contract": {
+        "schema_version": "0.9.0",
+        "stable_id": "OPN_BED_DOOR",
+        "category": "door",
+        "subtype": "swing_single",
+        "tags": ["ops_target"],
+        "unit_context": {"linear": "meter", "angular": "degree"},
+        "axes": {"up": "+Y", "forward": "+Z", "handedness": "right"},
+        "host_level_id": "LVL_00",
+        "metrics": {
+          "width_m": 0.85,
+          "height_m": 2.05
+        }
+      }
+    }
+  },
+  {
+    "node_name": "NODE_FURN_SLOT_LIVING_01",
+    "mesh": null,
+    "extras": {
+      "vk_contract": {
+        "schema_version": "0.9.0",
+        "stable_id": "SLOT_LIVING_01",
+        "category": "furnishing_slot",
+        "subtype": "sofa_anchor",
+        "tags": ["ops_target"],
+        "unit_context": {"linear": "meter", "angular": "degree"},
+        "axes": {"up": "+Y", "forward": "+Z", "handedness": "right"},
+        "host_level_id": "LVL_00"
+      }
+    }
+  },
+  {
+    "node_name": "NODE_LIGHTING_SLOT_CEILING_01",
+    "mesh": null,
+    "extras": {
+      "vk_contract": {
+        "schema_version": "0.9.0",
+        "stable_id": "LGT_SLOT_CEIL_01",
+        "category": "lighting_slot",
+        "subtype": "ceiling_center",
+        "tags": ["ops_target"],
+        "unit_context": {"linear": "meter", "angular": "degree"},
+        "axes": {"up": "+Y", "forward": "+Z", "handedness": "right"},
+        "host_level_id": "LVL_00"
+      }
+    }
+  }
+]

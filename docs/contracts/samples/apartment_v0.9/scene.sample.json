@@ -1,0 +1,177 @@
+{
+  "schema_version": "0.9.0",
+  "ingest_id": "INGEST_APT001",
+  "project_id": "PRJ_ALPHA",
+  "units": {
+    "linear": "meter",
+    "angular": "degree"
+  },
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z",
+    "handedness": "right"
+  },
+  "levels": [
+    {
+      "level_id": "LVL_00",
+      "name": "Ground Floor",
+      "elevation_m": 0.0,
+      "height_m": 2.6
+    }
+  ],
+  "spaces": [
+    {
+      "space_id": "SPC_LIVING",
+      "name": "Living/Dining",
+      "function": "living",
+      "level_id": "LVL_00",
+      "glb_node_id": "NODE_SPACE_LIVING",
+      "dimensions": {
+        "floor_area_m2": 28.5,
+        "volume_m3": 74.1,
+        "ceiling_height_m": 2.6
+      },
+      "boundary": {
+        "polygon": {
+          "points": [
+            {"x": 0.0, "y": 0.0},
+            {"x": 5.5, "y": 0.0},
+            {"x": 5.5, "y": 5.0},
+            {"x": 0.0, "y": 5.0}
+          ],
+          "order": "counter_clockwise"
+        }
+      }
+    },
+    {
+      "space_id": "SPC_BEDROOM",
+      "name": "Bedroom",
+      "function": "bedroom",
+      "level_id": "LVL_00",
+      "glb_node_id": "NODE_SPACE_BEDROOM",
+      "dimensions": {
+        "floor_area_m2": 12.4,
+        "volume_m3": 32.3,
+        "ceiling_height_m": 2.6
+      },
+      "boundary": {
+        "polygon": {
+          "points": [
+            {"x": 5.5, "y": 1.5},
+            {"x": 8.5, "y": 1.5},
+            {"x": 8.5, "y": 5.0},
+            {"x": 5.5, "y": 5.0}
+          ],
+          "order": "counter_clockwise"
+        }
+      }
+    },
+    {
+      "space_id": "SPC_BATHROOM",
+      "name": "Bathroom",
+      "function": "bathroom",
+      "level_id": "LVL_00",
+      "glb_node_id": "NODE_SPACE_BATHROOM",
+      "dimensions": {
+        "floor_area_m2": 4.2,
+        "volume_m3": 10.9,
+        "ceiling_height_m": 2.6
+      },
+      "boundary": {
+        "polygon": {
+          "points": [
+            {"x": 5.5, "y": 0.0},
+            {"x": 8.5, "y": 0.0},
+            {"x": 8.5, "y": 1.5},
+            {"x": 5.5, "y": 1.5}
+          ],
+          "order": "counter_clockwise"
+        }
+      }
+    }
+  ],
+  "walls": [
+    {
+      "wall_id": "WAL_LIVERN",
+      "name": "Living North",
+      "level_id": "LVL_00",
+      "space_ids": ["SPC_LIVING"],
+      "glb_node_id": "NODE_WALL_LIVERN",
+      "length_m": 5.5,
+      "height_m": 2.6,
+      "thickness_m": 0.12,
+      "axis": {
+        "start": {"x": 0.0, "y": 5.0, "z": 0.0},
+        "end": {"x": 5.5, "y": 5.0, "z": 0.0}
+      },
+      "openings": [],
+      "tags": ["exterior"]
+    },
+    {
+      "wall_id": "WAL_PARTITION",
+      "name": "Partition Living-Bedroom",
+      "level_id": "LVL_00",
+      "space_ids": ["SPC_LIVING", "SPC_BEDROOM"],
+      "glb_node_id": "NODE_WALL_PARTITION",
+      "length_m": 3.5,
+      "height_m": 2.6,
+      "thickness_m": 0.09,
+      "axis": {
+        "start": {"x": 5.5, "y": 1.5, "z": 0.0},
+        "end": {"x": 5.5, "y": 5.0, "z": 0.0}
+      },
+      "openings": ["OPN_BED_DOOR"],
+      "tags": ["interior"]
+    },
+    {
+      "wall_id": "WAL_BATH",
+      "name": "Bathroom Partition",
+      "level_id": "LVL_00",
+      "space_ids": ["SPC_LIVING", "SPC_BATHROOM"],
+      "glb_node_id": "NODE_WALL_BATH",
+      "length_m": 1.5,
+      "height_m": 2.6,
+      "thickness_m": 0.09,
+      "axis": {
+        "start": {"x": 5.5, "y": 0.0, "z": 0.0},
+        "end": {"x": 5.5, "y": 1.5, "z": 0.0}
+      },
+      "openings": ["OPN_BATH_DOOR"],
+      "tags": ["interior"]
+    }
+  ],
+  "openings": [
+    {
+      "opening_id": "OPN_BED_DOOR",
+      "type": "door",
+      "host_wall_id": "WAL_PARTITION",
+      "glb_node_id": "NODE_DOOR_BED",
+      "width_m": 0.85,
+      "height_m": 2.05,
+      "sill_height_m": 0.0,
+      "head_height_m": 2.05,
+      "offset_from_start_m": 0.9,
+      "swing": {"hinge_side": "left", "direction": "in"}
+    },
+    {
+      "opening_id": "OPN_BATH_DOOR",
+      "type": "door",
+      "host_wall_id": "WAL_BATH",
+      "glb_node_id": "NODE_DOOR_BATH",
+      "width_m": 0.7,
+      "height_m": 2.0,
+      "sill_height_m": 0.0,
+      "head_height_m": 2.0,
+      "offset_from_start_m": 0.2,
+      "swing": {"hinge_side": "right", "direction": "out"}
+    }
+  ],
+  "annotations": [
+    {
+      "annotation_id": "ANN_DIM_ENTRY",
+      "type": "dimension",
+      "text": "Entry width 1.5m",
+      "target_ids": ["WAL_BATH", "OPN_BATH_DOOR"]
+    }
+  ]
+}

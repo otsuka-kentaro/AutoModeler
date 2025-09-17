@@ -1,0 +1,242 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vibe-kanban.local/schemas/lighting.ops.schema.json",
+  "title": "lighting.ops contract v0.9",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "ingest_id",
+    "ops_id",
+    "generated_at",
+    "generator",
+    "operations"
+  ],
+  "properties": {
+    "schema_version": {"type": "string", "pattern": "^0\\.9\\.[0-9]+$"},
+    "ingest_id": {"type": "string", "pattern": "^[A-Z0-9_-]+$"},
+    "ops_id": {"type": "string"},
+    "generated_at": {"type": "string", "format": "date-time"},
+    "generator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version"],
+      "properties": {
+        "name": {"type": "string"},
+        "version": {"type": "string"}
+      }
+    },
+    "operations": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/operation"}
+    },
+    "meta": {"type": "object"}
+  },
+  "$defs": {
+    "transform": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["position", "rotation_deg"],
+      "properties": {
+        "position": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["x", "y", "z"],
+          "properties": {
+            "x": {"type": "number"},
+            "y": {"type": "number"},
+            "z": {"type": "number"}
+          }
+        },
+        "rotation_deg": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["x", "y", "z"],
+          "properties": {
+            "x": {"type": "number"},
+            "y": {"type": "number"},
+            "z": {"type": "number"}
+          }
+        }
+      }
+    },
+    "operationBase": {
+      "type": "object",
+      "required": ["op"],
+      "properties": {
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+        "notes": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "operation": {
+      "oneOf": [
+        {
+          "allOf": [
+            {"$ref": "#/$defs/operationBase"},
+            {
+              "properties": {
+                "op": {"const": "set_environment"},
+                "target": {
+                  "type": "object",
+                  "additionalProperties": false
+                },
+                "payload": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["hdri_id"],
+                  "properties": {
+                    "hdri_id": {"type": "string", "pattern": "^LGT_HDRI_[A-Z0-9_]+$"},
+                    "intensity": {"type": "number", "minimum": 0},
+                    "rotation_deg_y": {"type": "number"}
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {"$ref": "#/$defs/operationBase"},
+            {
+              "properties": {
+                "op": {"const": "place_light"},
+                "target": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["node_id"],
+                  "properties": {
+                    "node_id": {"type": "string", "pattern": "^NODE_[A-Z0-9_]+$"}
+                  }
+                },
+                "payload": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["light_id", "type", "transform"],
+                  "properties": {
+                    "light_id": {"type": "string", "pattern": "^LGT_[A-Z0-9_]+$"},
+                    "type": {
+                      "type": "string",
+                      "enum": ["directional", "point", "spot", "area"]
+                    },
+                    "transform": {"$ref": "#/$defs/transform"},
+                    "intensity_lux": {"type": "number", "minimum": 0},
+                    "color_kelvin": {"type": "number", "minimum": 0},
+                    "range_m": {"type": "number", "minimum": 0},
+                    "spot": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": ["inner_deg", "outer_deg"],
+                      "properties": {
+                        "inner_deg": {"type": "number", "minimum": 0, "maximum": 180},
+                        "outer_deg": {"type": "number", "minimum": 0, "maximum": 180}
+                      }
+                    },
+                    "area_shape": {
+                      "type": "string",
+                      "enum": ["rectangle", "disk"]
+                    },
+                    "area_size": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "width_m": {"type": "number", "minimum": 0},
+                        "height_m": {"type": "number", "minimum": 0}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {"$ref": "#/$defs/operationBase"},
+            {
+              "properties": {
+                "op": {"const": "update_light"},
+                "target": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["light_id"],
+                  "properties": {
+                    "light_id": {"type": "string", "pattern": "^LGT_[A-Z0-9_]+$"}
+                  }
+                },
+                "payload": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "transform": {"$ref": "#/$defs/transform"},
+                    "intensity_lux": {"type": "number", "minimum": 0},
+                    "color_kelvin": {"type": "number", "minimum": 0},
+                    "range_m": {"type": "number", "minimum": 0},
+                    "spot": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "inner_deg": {"type": "number", "minimum": 0, "maximum": 180},
+                        "outer_deg": {"type": "number", "minimum": 0, "maximum": 180}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {"$ref": "#/$defs/operationBase"},
+            {
+              "properties": {
+                "op": {"const": "remove_light"},
+                "target": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["light_id"],
+                  "properties": {
+                    "light_id": {"type": "string", "pattern": "^LGT_[A-Z0-9_]+$"}
+                  }
+                },
+                "payload": {
+                  "type": "object",
+                  "additionalProperties": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {"$ref": "#/$defs/operationBase"},
+            {
+              "properties": {
+                "op": {"const": "set_volume_profile"},
+                "target": {
+                  "type": "object",
+                  "additionalProperties": false
+                },
+                "payload": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["profile_id"],
+                  "properties": {
+                    "profile_id": {"type": "string", "pattern": "^LGT_VOL_[A-Z0-9_]+$"},
+                    "parameters": {
+                      "type": "object",
+                      "patternProperties": {
+                        "^[A-Za-z0-9_.-]+$": {"type": ["string", "number", "boolean"]}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

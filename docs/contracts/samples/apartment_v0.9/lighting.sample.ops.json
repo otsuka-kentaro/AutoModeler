@@ -1,0 +1,66 @@
+{
+  "schema_version": "0.9.0",
+  "ingest_id": "INGEST_APT001",
+  "ops_id": "LGT-APT001-001",
+  "generated_at": "2025-09-17T09:25:00Z",
+  "generator": {
+    "name": "lighting-ai",
+    "version": "0.6.1"
+  },
+  "operations": [
+    {
+      "op": "set_environment",
+      "target": {},
+      "payload": {
+        "hdri_id": "LGT_HDRI_INTERIOR_WARM_01",
+        "intensity": 1.2,
+        "rotation_deg_y": 45.0
+      }
+    },
+    {
+      "op": "place_light",
+      "target": {"node_id": "NODE_LIGHTING_SLOT_CEILING_01"},
+      "payload": {
+        "light_id": "LGT_CEILING_PENDANT_01",
+        "type": "area",
+        "transform": {
+          "position": {"x": 3.0, "y": 2.5, "z": 2.5},
+          "rotation_deg": {"x": 0.0, "y": 0.0, "z": 0.0}
+        },
+        "intensity_lux": 450.0,
+        "color_kelvin": 3200,
+        "area_shape": "rectangle",
+        "area_size": {"width_m": 0.6, "height_m": 0.6}
+      }
+    },
+    {
+      "op": "place_light",
+      "target": {"node_id": "NODE_LIGHTING_SLOT_ACCENT_01"},
+      "payload": {
+        "light_id": "LGT_SPOT_ACCENT_01",
+        "type": "spot",
+        "transform": {
+          "position": {"x": 5.2, "y": 2.3, "z": 4.5},
+          "rotation_deg": {"x": -45.0, "y": 180.0, "z": 0.0}
+        },
+        "intensity_lux": 320.0,
+        "color_kelvin": 4000,
+        "range_m": 6.0,
+        "spot": {"inner_deg": 20.0, "outer_deg": 35.0}
+      },
+      "confidence": 0.81
+    },
+    {
+      "op": "set_volume_profile",
+      "target": {},
+      "payload": {
+        "profile_id": "LGT_VOL_STD_INTERIOR",
+        "parameters": {
+          "exposure": -0.2,
+          "bloom": 0.35,
+          "color_grading": "warm"
+        }
+      }
+    }
+  ]
+}

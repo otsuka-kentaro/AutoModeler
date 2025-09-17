@@ -1,0 +1,271 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vibe-kanban.local/schemas/scene.schema.json",
+  "title": "scene.json contract v0.9",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "ingest_id",
+    "units",
+    "axes",
+    "levels",
+    "spaces",
+    "walls",
+    "openings"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^0\\.9\\.[0-9]+$"
+    },
+    "ingest_id": {
+      "type": "string",
+      "pattern": "^[A-Z0-9_-]+$"
+    },
+    "project_id": {
+      "type": "string"
+    },
+    "units": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["linear", "angular"],
+      "properties": {
+        "linear": {"type": "string", "enum": ["meter"]},
+        "angular": {"type": "string", "enum": ["degree"]}
+      }
+    },
+    "axes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["up", "forward", "handedness"],
+      "properties": {
+        "up": {"type": "string", "const": "+Y"},
+        "forward": {"type": "string", "const": "+Z"},
+        "handedness": {"type": "string", "const": "right"}
+      }
+    },
+    "levels": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["level_id", "name", "elevation_m"],
+        "properties": {
+          "level_id": {"type": "string", "pattern": "^LVL_[A-Z0-9_]+$"},
+          "name": {"type": "string"},
+          "elevation_m": {"type": "number"},
+          "height_m": {"type": "number"},
+          "notes": {"type": "string"}
+        }
+      }
+    },
+    "spaces": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "space_id",
+          "name",
+          "function",
+          "level_id",
+          "glb_node_id",
+          "dimensions",
+          "boundary"
+        ],
+        "properties": {
+          "space_id": {"type": "string", "pattern": "^SPC_[A-Z0-9_]+$"},
+          "name": {"type": "string"},
+          "function": {
+            "type": "string",
+            "enum": [
+              "living",
+              "kitchen",
+              "bedroom",
+              "bathroom",
+              "circulation",
+              "service",
+              "exterior",
+              "custom"
+            ]
+          },
+          "level_id": {"type": "string", "pattern": "^LVL_[A-Z0-9_]+$"},
+          "glb_node_id": {"type": "string", "pattern": "^NODE_[A-Z0-9_]+$"},
+          "dimensions": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "floor_area_m2": {"type": "number", "minimum": 0},
+              "volume_m3": {"type": "number", "minimum": 0},
+              "ceiling_height_m": {"type": "number", "minimum": 0}
+            }
+          },
+          "boundary": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["polygon"],
+            "properties": {
+              "polygon": {"$ref": "#/$defs/polygon2d"},
+              "holes": {
+                "type": "array",
+                "items": {"$ref": "#/$defs/polygon2d"}
+              }
+            }
+          },
+          "tags": {
+            "type": "array",
+            "items": {"type": "string"}
+          }
+        }
+      }
+    },
+    "walls": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "wall_id",
+          "name",
+          "level_id",
+          "glb_node_id",
+          "length_m",
+          "height_m",
+          "thickness_m",
+          "axis"
+        ],
+        "properties": {
+          "wall_id": {"type": "string", "pattern": "^WAL_[A-Z0-9_]+$"},
+          "name": {"type": "string"},
+          "level_id": {"type": "string", "pattern": "^LVL_[A-Z0-9_]+$"},
+          "space_ids": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 2,
+            "items": {"type": "string", "pattern": "^SPC_[A-Z0-9_]+$"}
+          },
+          "glb_node_id": {"type": "string", "pattern": "^NODE_[A-Z0-9_]+$"},
+          "length_m": {"type": "number", "minimum": 0},
+          "height_m": {"type": "number", "minimum": 0},
+          "thickness_m": {"type": "number", "minimum": 0},
+          "axis": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["start", "end"],
+            "properties": {
+              "start": {"$ref": "#/$defs/vector3"},
+              "end": {"$ref": "#/$defs/vector3"}
+            }
+          },
+          "openings": {
+            "type": "array",
+            "items": {"type": "string", "pattern": "^OPN_[A-Z0-9_]+$"}
+          },
+          "tags": {
+            "type": "array",
+            "items": {"type": "string"}
+          }
+        }
+      }
+    },
+    "openings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "opening_id",
+          "type",
+          "host_wall_id",
+          "glb_node_id",
+          "width_m",
+          "height_m",
+          "sill_height_m",
+          "head_height_m",
+          "offset_from_start_m"
+        ],
+        "properties": {
+          "opening_id": {"type": "string", "pattern": "^OPN_[A-Z0-9_]+$"},
+          "type": {
+            "type": "string",
+            "enum": ["door", "window", "void", "custom"]
+          },
+          "host_wall_id": {"type": "string", "pattern": "^WAL_[A-Z0-9_]+$"},
+          "glb_node_id": {"type": "string", "pattern": "^NODE_[A-Z0-9_]+$"},
+          "width_m": {"type": "number", "minimum": 0},
+          "height_m": {"type": "number", "minimum": 0},
+          "sill_height_m": {"type": "number", "minimum": 0},
+          "head_height_m": {"type": "number", "minimum": 0},
+          "offset_from_start_m": {"type": "number"},
+          "swing": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["hinge_side", "direction"],
+            "properties": {
+              "hinge_side": {"type": "string", "enum": ["left", "right"]},
+              "direction": {"type": "string", "enum": ["in", "out"]}
+            }
+          }
+        }
+      }
+    },
+    "annotations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["annotation_id", "type", "target_ids"],
+        "properties": {
+          "annotation_id": {"type": "string", "pattern": "^ANN_[A-Z0-9_]+$"},
+          "type": {"type": "string"},
+          "text": {"type": "string"},
+          "target_ids": {
+            "type": "array",
+            "items": {"type": "string"}
+          }
+        }
+      }
+    },
+    "meta": {
+      "type": "object"
+    }
+  },
+  "$defs": {
+    "vector3": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "z"],
+      "properties": {
+        "x": {"type": "number"},
+        "y": {"type": "number"},
+        "z": {"type": "number"}
+      }
+    },
+    "polygon2d": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["points"],
+      "properties": {
+        "points": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["x", "y"],
+            "properties": {
+              "x": {"type": "number"},
+              "y": {"type": "number"}
+            }
+          }
+        },
+        "order": {
+          "type": "string",
+          "enum": ["clockwise", "counter_clockwise"]
+        }
+      }
+    }
+  }
+}

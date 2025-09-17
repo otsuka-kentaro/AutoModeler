@@ -1,0 +1,63 @@
+{
+  "schema_version": "0.9.0",
+  "ingest_id": "INGEST_APT001",
+  "ops_id": "FUR-APT001-001",
+  "generated_at": "2025-09-17T09:20:00Z",
+  "generator": {
+    "name": "autoplace-service",
+    "version": "0.8.4"
+  },
+  "operations": [
+    {
+      "op": "place_asset",
+      "target": {"node_id": "NODE_FURN_SLOT_LIVING_01"},
+      "payload": {
+        "asset_id": "FUR_SOFA_3P_MODERN",
+        "instance_id": "FUR_INST_SOFA_001",
+        "transform": {
+          "position": {"x": 2.8, "y": 0.0, "z": 4.3},
+          "rotation_deg": {"x": 0.0, "y": 180.0, "z": 0.0},
+          "scale": {"x": 1.0, "y": 1.0, "z": 1.0}
+        },
+        "anchor_node_id": "NODE_FURN_SLOT_LIVING_01",
+        "tags": ["primary_seating"]
+      },
+      "confidence": 0.85
+    },
+    {
+      "op": "set_constraint",
+      "target": {"instance_id": "FUR_INST_SOFA_001"},
+      "payload": {
+        "constraint_type": "keepout",
+        "parameters": {
+          "radius_m": 0.75
+        }
+      }
+    },
+    {
+      "op": "place_asset",
+      "target": {"node_id": "NODE_FURN_SLOT_LIVING_02"},
+      "payload": {
+        "asset_id": "FUR_TABLE_COFFEE_OAK",
+        "instance_id": "FUR_INST_TABLE_001",
+        "transform": {
+          "position": {"x": 2.8, "y": 0.0, "z": 3.6},
+          "rotation_deg": {"x": 0.0, "y": 0.0, "z": 0.0},
+          "scale": {"x": 1.0, "y": 1.0, "z": 1.0}
+        },
+        "anchor_node_id": "NODE_FURN_SLOT_LIVING_02"
+      }
+    },
+    {
+      "op": "update_transform",
+      "target": {"instance_id": "FUR_INST_TABLE_001"},
+      "payload": {
+        "transform": {
+          "position": {"x": 2.9, "y": 0.0, "z": 3.8},
+          "rotation_deg": {"x": 0.0, "y": 15.0, "z": 0.0},
+          "scale": {"x": 1.0, "y": 1.0, "z": 1.0}
+        }
+      }
+    }
+  ]
+}

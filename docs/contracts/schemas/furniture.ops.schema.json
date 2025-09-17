@@ -1,0 +1,229 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vibe-kanban.local/schemas/furniture.ops.schema.json",
+  "title": "furniture.ops contract v0.9",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "ingest_id",
+    "ops_id",
+    "generated_at",
+    "generator",
+    "operations"
+  ],
+  "properties": {
+    "schema_version": {"type": "string", "pattern": "^0\\.9\\.[0-9]+$"},
+    "ingest_id": {"type": "string", "pattern": "^[A-Z0-9_-]+$"},
+    "ops_id": {"type": "string"},
+    "generated_at": {"type": "string", "format": "date-time"},
+    "generator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version"],
+      "properties": {
+        "name": {"type": "string"},
+        "version": {"type": "string"}
+      }
+    },
+    "operations": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/operation"}
+    },
+    "meta": {"type": "object"}
+  },
+  "$defs": {
+    "transform": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["position", "rotation_deg", "scale"],
+      "properties": {
+        "position": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["x", "y", "z"],
+          "properties": {
+            "x": {"type": "number"},
+            "y": {"type": "number"},
+            "z": {"type": "number"}
+          }
+        },
+        "rotation_deg": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["x", "y", "z"],
+          "properties": {
+            "x": {"type": "number"},
+            "y": {"type": "number"},
+            "z": {"type": "number"}
+          }
+        },
+        "scale": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["x", "y", "z"],
+          "properties": {
+            "x": {"type": "number"},
+            "y": {"type": "number"},
+            "z": {"type": "number"}
+          }
+        }
+      }
+    },
+    "operationBase": {
+      "type": "object",
+      "required": ["op"],
+      "properties": {
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+        "notes": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "operation": {
+      "oneOf": [
+        {
+          "allOf": [
+            {"$ref": "#/$defs/operationBase"},
+            {
+              "properties": {
+                "op": {"const": "place_asset"},
+                "target": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["node_id"],
+                  "properties": {
+                    "node_id": {"type": "string", "pattern": "^NODE_[A-Z0-9_]+$"}
+                  }
+                },
+                "payload": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["asset_id", "instance_id", "transform"],
+                  "properties": {
+                    "asset_id": {"type": "string", "pattern": "^FUR_[A-Z0-9_]+$"},
+                    "instance_id": {"type": "string", "pattern": "^FUR_INST_[A-Z0-9_]+$"},
+                    "transform": {"$ref": "#/$defs/transform"},
+                    "anchor_node_id": {"type": "string", "pattern": "^NODE_[A-Z0-9_]+$"},
+                    "tags": {
+                      "type": "array",
+                      "items": {"type": "string"}
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {"$ref": "#/$defs/operationBase"},
+            {
+              "properties": {
+                "op": {"const": "update_transform"},
+                "target": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["instance_id"],
+                  "properties": {
+                    "instance_id": {"type": "string", "pattern": "^FUR_INST_[A-Z0-9_]+$"}
+                  }
+                },
+                "payload": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["transform"],
+                  "properties": {
+                    "transform": {"$ref": "#/$defs/transform"}
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {"$ref": "#/$defs/operationBase"},
+            {
+              "properties": {
+                "op": {"const": "swap_asset"},
+                "target": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["instance_id"],
+                  "properties": {
+                    "instance_id": {"type": "string", "pattern": "^FUR_INST_[A-Z0-9_]+$"}
+                  }
+                },
+                "payload": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["new_asset_id"],
+                  "properties": {
+                    "new_asset_id": {"type": "string", "pattern": "^FUR_[A-Z0-9_]+$"}
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {"$ref": "#/$defs/operationBase"},
+            {
+              "properties": {
+                "op": {"const": "remove_asset"},
+                "target": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["instance_id"],
+                  "properties": {
+                    "instance_id": {"type": "string", "pattern": "^FUR_INST_[A-Z0-9_]+$"}
+                  }
+                },
+                "payload": {
+                  "type": "object",
+                  "additionalProperties": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {"$ref": "#/$defs/operationBase"},
+            {
+              "properties": {
+                "op": {"const": "set_constraint"},
+                "target": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["instance_id"],
+                  "properties": {
+                    "instance_id": {"type": "string", "pattern": "^FUR_INST_[A-Z0-9_]+$"}
+                  }
+                },
+                "payload": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["constraint_type"],
+                  "properties": {
+                    "constraint_type": {
+                      "type": "string",
+                      "enum": ["keepout", "clearance", "wall_attach", "align_axis", "custom"]
+                    },
+                    "parameters": {
+                      "type": "object",
+                      "patternProperties": {
+                        "^[A-Za-z0-9_.-]+$": {"type": ["string", "number", "boolean"]}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
