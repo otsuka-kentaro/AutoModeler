@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://vibe-kanban.local/schemas/furniture.ops.schema.json",
+  "$id": "https://sample-validator.local/schemas/furniture.ops.schema.json",
   "title": "furniture.ops contract v0.9",
   "type": "object",
   "additionalProperties": false,
@@ -227,3 +227,4 @@
     }
   }
 }
+

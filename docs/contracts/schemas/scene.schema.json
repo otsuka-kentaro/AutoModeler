@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://vibe-kanban.local/schemas/scene.schema.json",
+  "$id": "https://sample-validator.local/schemas/scene.schema.json",
   "title": "scene.json contract v0.9",
   "type": "object",
   "additionalProperties": false,
@@ -269,3 +269,4 @@
     }
   }
 }
+

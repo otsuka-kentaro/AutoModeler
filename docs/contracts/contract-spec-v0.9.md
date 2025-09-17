@@ -18,17 +18,17 @@
 
 ## 4. glb_base 契約
 ### 4.1 ノード階層と命名
-- ルート: `Scene_Root`（extras.vk_contract.root=true）。
+- ルート: `Scene_Root`（extras.scene_contract.root=true）。
 - 2階層目: `LEVEL_<ID>`。scene.json の level_id と一致。
 - 3階層目: 用途別コンテナ `ZONE_<LEVEL>_<CATEGORY>`（CATEGORY = FLOORS / WALLS / CEILINGS / OPENINGS / FURNISHING_PLUG / LIGHTING_PLUG）。
 - 実体ノード: `NODE_<CATEGORY>_<STABLE_ID>`。
 - メッシュ名: `MESH_<CATEGORY>_<STABLE_ID>`。マテリアルはダミー `MAT_PLACEHOLDER` を割当。
 
 ### 4.2 extras フォーマット
-- すべての編集対象ノードは `extras.vk_contract` を持つ。
+- すべての編集対象ノードは `extras.scene_contract` を持つ。
 ```
 {
-  "vk_contract": {
+  "scene_contract": {
     "schema_version": "0.9.0",
     "stable_id": "WAL_LVL00_001",
     "category": "wall",          // floor | wall | ceiling | door | window | opening | furnishing_slot | lighting_slot
@@ -59,7 +59,7 @@
 
 ### 4.4 バリデーション
 - glTF Validator の Warning-free を必須。エクスポート前に法線・タンジェントを再計算。
-- `extras.vk_contract.schema_version` が未設定の場合は compose が拒否する。
+- `extras.scene_contract.schema_version` が未設定の場合は compose が拒否する。
 - `metrics` は m / 度基準で記録し、GLB 内で別単位にスケールしてはならない。
 - `KHR_materials_variants` は glb_base では未使用。compose 後に追加。
 
@@ -153,3 +153,4 @@
 - 破壊的変更はメジャーバージョンに反映し、`schema_version` を更新。
 - 追加フィールドは既存ワークフローを壊さないよう、必ず optional とし、仕様書に `Introduced in v0.x` を追記。
 - 仕様改訂は RFC 流儀で docs/contracts/changelog.md に記録（v0.9 作成時点では未作成）。
+

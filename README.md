@@ -1,6 +1,6 @@
 # サンプルフィクスチャとバリデータ
 
-`/samples` 配下に並行開発を支援するモックデータ一式（ワンルーム、2LDK、オープンオフィス）が格納されています。SCHEMA は `docs/contracts/schemas` に準拠しており、`vk-validate` CLI で検証できます。
+`/samples` 配下に並行開発を支援するモックデータ一式（ワンルーム、2LDK、オープンオフィス）が格納されています。SCHEMA は `docs/contracts/schemas` に準拠しており、`sample-validate` CLI で検証できます。
 
 ## 同梱内容
 
@@ -12,8 +12,8 @@
 ## 使い方
 
 ```bash
-vk-validate            # samples 配下の全ディレクトリを検証
-vk-validate samples/one_room  # 個別ディレクトリのみ検証
+sample-validate            # samples 配下の全ディレクトリを検証
+sample-validate samples/one_room  # 個別ディレクトリのみ検証
 ```
 
 検証ロジックは `jsonschema` と `pygltflib` に依存します。`pytest` で最小限の回帰テストを実行できます。

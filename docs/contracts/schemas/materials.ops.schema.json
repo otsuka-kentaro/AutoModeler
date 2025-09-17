@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://vibe-kanban.local/schemas/materials.ops.schema.json",
+  "$id": "https://sample-validator.local/schemas/materials.ops.schema.json",
   "title": "materials.ops contract v0.9",
   "type": "object",
   "additionalProperties": false,
@@ -154,3 +154,4 @@
     }
   }
 }
+

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://vibe-kanban.local/schemas/lighting.ops.schema.json",
+  "$id": "https://sample-validator.local/schemas/lighting.ops.schema.json",
   "title": "lighting.ops contract v0.9",
   "type": "object",
   "additionalProperties": false,
@@ -240,3 +240,4 @@
     }
   }
 }
+

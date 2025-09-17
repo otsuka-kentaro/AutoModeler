@@ -3,7 +3,7 @@
     "node_name": "NODE_FLOOR_LIVING",
     "mesh": "MESH_FLOOR_LIVING",
     "extras": {
-      "vk_contract": {
+      "scene_contract": {
         "schema_version": "0.9.0",
         "stable_id": "FLO_LIVING",
         "category": "floor",
@@ -23,7 +23,7 @@
     "node_name": "NODE_WALL_PARTITION",
     "mesh": "MESH_WALL_PARTITION",
     "extras": {
-      "vk_contract": {
+      "scene_contract": {
         "schema_version": "0.9.0",
         "stable_id": "WAL_PARTITION",
         "category": "wall",
@@ -45,7 +45,7 @@
     "node_name": "NODE_DOOR_BED",
     "mesh": "MESH_DOOR_BED",
     "extras": {
-      "vk_contract": {
+      "scene_contract": {
         "schema_version": "0.9.0",
         "stable_id": "OPN_BED_DOOR",
         "category": "door",
@@ -65,7 +65,7 @@
     "node_name": "NODE_FURN_SLOT_LIVING_01",
     "mesh": null,
     "extras": {
-      "vk_contract": {
+      "scene_contract": {
         "schema_version": "0.9.0",
         "stable_id": "SLOT_LIVING_01",
         "category": "furnishing_slot",
@@ -81,7 +81,7 @@
     "node_name": "NODE_LIGHTING_SLOT_CEILING_01",
     "mesh": null,
     "extras": {
-      "vk_contract": {
+      "scene_contract": {
         "schema_version": "0.9.0",
         "stable_id": "LGT_SLOT_CEIL_01",
         "category": "lighting_slot",
@@ -94,3 +94,4 @@
     }
   }
 ]
+

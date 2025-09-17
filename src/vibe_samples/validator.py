@@ -43,7 +43,12 @@ class SchemaRegistry:
 
     def __init__(self, schema_dir: Optional[Path] = None) -> None:
         if schema_dir is None:
-            schema_dir = Path(__file__).resolve().parents[2] / "docs" / "contracts" / "schemas"
+            default_dir = Path(__file__).resolve().parents[2] / "docs" / "contracts" / "schemas"
+            if not default_dir.exists():
+                fallback_dir = Path.cwd() / "docs" / "contracts" / "schemas"
+                if fallback_dir.exists():
+                    default_dir = fallback_dir
+            schema_dir = default_dir
         self.schema_dir = schema_dir
         self._validators: Dict[str, Draft202012Validator] = {}
 
@@ -168,9 +173,9 @@ class SampleValidator:
         if root_node.name != "Scene_Root":
             report.extend("ルートノード名が Scene_Root ではありません。")
         root_extras = getattr(root_node, "extras", {}) or {}
-        contract = root_extras.get("vk_contract")
+        contract = root_extras.get("scene_contract")
         if not isinstance(contract, dict):
-            report.extend("Scene_Root に vk_contract extras がありません。")
+            report.extend("Scene_Root に scene_contract extras がありません。")
         else:
             if expected_ingest and contract.get("ingest_id") != expected_ingest:
                 report.extend(
@@ -180,14 +185,14 @@ class SampleValidator:
         categories = set()
         for node in nodes:
             extras = getattr(node, "extras", {}) or {}
-            vk = extras.get("vk_contract")
-            if not isinstance(vk, dict):
+            contract_data = extras.get("scene_contract")
+            if not isinstance(contract_data, dict):
                 continue
-            if "category" not in vk:
+            if "category" not in contract_data:
                 # level やルートなどの管理ノードはスキップ
                 continue
-            categories.add(vk.get("category"))
-            self._validate_contract_payload(report, node.name, vk)
+            categories.add(contract_data.get("category"))
+            self._validate_contract_payload(report, node.name, contract_data)
             if not NODE_NAME_PATTERN.match(node.name):
                 report.extend(f"ノード名 {node.name} が命名規則を満たしていません。")
 
@@ -222,3 +227,4 @@ def summarize_reports(reports: Sequence[ValidationReport]) -> Tuple[bool, List[s
         for message in report.messages:
             messages.append(f"{report.path}: {message}")
     return ok, messages
+

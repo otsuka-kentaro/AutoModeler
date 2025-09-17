@@ -5,10 +5,10 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "vibe-samples"
 version = "0.1.0"
-description = "Sample fixtures and validation CLI for Vibe pipeline"
+description = "Sample fixtures and validation CLI for the scene pipeline"
 readme = "README.md"
 authors = [
-  { name = "Vibe Kanban", email = "devnull@example.com" }
+  { name = "Scene Samples Team", email = "devnull@example.com" }
 ]
 requires-python = ">=3.11"
 dependencies = [
@@ -20,8 +20,9 @@ dependencies = [
 dev = ["pytest>=8"]
 
 [project.scripts]
-vk-validate = "vibe_samples.cli:main"
+sample-validate = "vibe_samples.cli:main"
 
 [tool.pytest.ini_options]
 addopts = "-ra"
 testpaths = ["tests"]
+
