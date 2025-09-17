@@ -1,0 +1,46 @@
+{
+  "schema_version": "0.9.0",
+  "ingest_id": "INGEST_ONEROOM_001",
+  "generated_at": "2025-09-17T09:00:00Z",
+  "generator": {
+    "name": "fixture-generator",
+    "version": "0.1.0"
+  },
+  "ops_id": "LGT-ONEROOM-001",
+  "operations": [
+    {
+      "op": "set_environment",
+      "target": {},
+      "payload": {
+        "hdri_id": "LGT_HDRI_CLEAR_SKY",
+        "intensity": 1.2,
+        "rotation_deg_y": 45.0
+      }
+    },
+    {
+      "op": "place_light",
+      "target": {
+        "node_id": "NODE_LIGHT_CEILING_01"
+      },
+      "payload": {
+        "light_id": "LGT_CEIL_01",
+        "type": "point",
+        "transform": {
+          "position": {
+            "x": 3.0,
+            "y": 2.4,
+            "z": 2.0
+          },
+          "rotation_deg": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          }
+        },
+        "intensity_lux": 400.0,
+        "color_kelvin": 3500,
+        "range_m": 5.0
+      }
+    }
+  ]
+}

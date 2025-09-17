@@ -1,0 +1,41 @@
+{
+  "schema_version": "0.9.0",
+  "ingest_id": "INGEST_2LDK_001",
+  "generated_at": "2025-09-17T09:15:00Z",
+  "generator": {
+    "name": "fixture-generator",
+    "version": "0.1.0"
+  },
+  "ops_id": "MAT-2LDK-001",
+  "operations": [
+    {
+      "op": "assign_material",
+      "target": {
+        "node_id": "NODE_FLOOR_LIVING"
+      },
+      "payload": {
+        "material_id": "MAT_FLOOR_ENGINEERED_OAK"
+      },
+      "confidence": 0.85
+    },
+    {
+      "op": "assign_material",
+      "target": {
+        "node_id": "NODE_FLOOR_BED1"
+      },
+      "payload": {
+        "material_id": "MAT_FLOOR_WARM_CARPET"
+      },
+      "confidence": 0.75
+    },
+    {
+      "op": "assign_material",
+      "target": {
+        "node_id": "NODE_WALL_PARTITION_EW"
+      },
+      "payload": {
+        "material_id": "MAT_WALL_PAINT_EGGSHELL"
+      }
+    }
+  ]
+}

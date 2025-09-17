@@ -1,0 +1,68 @@
+{
+  "schema_version": "0.9.0",
+  "ingest_id": "INGEST_2LDK_001",
+  "generated_at": "2025-09-17T09:15:00Z",
+  "generator": {
+    "name": "fixture-generator",
+    "version": "0.1.0"
+  },
+  "ops_id": "FUR-2LDK-001",
+  "operations": [
+    {
+      "op": "place_asset",
+      "target": {
+        "node_id": "NODE_SLOT_DINING"
+      },
+      "payload": {
+        "asset_id": "FUR_TABLE_RECT_4PPL",
+        "instance_id": "FUR_INST_DINING001",
+        "transform": {
+          "position": {
+            "x": 3.0,
+            "y": 0.0,
+            "z": 2.5
+          },
+          "rotation_deg": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          }
+        },
+        "anchor_node_id": "NODE_SLOT_DINING"
+      }
+    },
+    {
+      "op": "place_asset",
+      "target": {
+        "node_id": "NODE_SLOT_BED1"
+      },
+      "payload": {
+        "asset_id": "FUR_BED_DOUBLE",
+        "instance_id": "FUR_INST_BED1",
+        "transform": {
+          "position": {
+            "x": 7.0,
+            "y": 0.0,
+            "z": 1.5
+          },
+          "rotation_deg": {
+            "x": 0.0,
+            "y": 90.0,
+            "z": 0.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          }
+        },
+        "anchor_node_id": "NODE_SLOT_BED1"
+      }
+    }
+  ]
+}

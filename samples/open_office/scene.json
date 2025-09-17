@@ -1,0 +1,182 @@
+{
+  "schema_version": "0.9.0",
+  "ingest_id": "INGEST_OFFICE_001",
+  "project_id": "PRJ_SAMPLE_OFFICE",
+  "units": {
+    "linear": "meter",
+    "angular": "degree"
+  },
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z",
+    "handedness": "right"
+  },
+  "levels": [
+    {
+      "level_id": "LVL_02",
+      "name": "Level 2",
+      "elevation_m": 6.2,
+      "height_m": 3.2
+    }
+  ],
+  "spaces": [
+    {
+      "space_id": "SPC_OPEN",
+      "name": "Open Workspace",
+      "function": "custom",
+      "level_id": "LVL_02",
+      "glb_node_id": "NODE_FLOOR_OPEN",
+      "dimensions": {
+        "floor_area_m2": 80.0,
+        "volume_m3": 256.0,
+        "ceiling_height_m": 3.2
+      },
+      "boundary": {
+        "polygon": {
+          "points": [
+            {
+              "x": 0.0,
+              "y": 0.0
+            },
+            {
+              "x": 12.0,
+              "y": 0.0
+            },
+            {
+              "x": 12.0,
+              "y": 8.0
+            },
+            {
+              "x": 0.0,
+              "y": 8.0
+            }
+          ],
+          "order": "counter_clockwise"
+        },
+        "holes": [
+          {
+            "points": [
+              {
+                "x": 8.0,
+                "y": 0.0
+              },
+              {
+                "x": 12.0,
+                "y": 0.0
+              },
+              {
+                "x": 12.0,
+                "y": 4.0
+              },
+              {
+                "x": 8.0,
+                "y": 4.0
+              }
+            ],
+            "order": "counter_clockwise"
+          }
+        ]
+      }
+    },
+    {
+      "space_id": "SPC_MEETING",
+      "name": "Meeting Room",
+      "function": "custom",
+      "level_id": "LVL_02",
+      "glb_node_id": "NODE_FLOOR_MEETING",
+      "dimensions": {
+        "floor_area_m2": 16.0,
+        "volume_m3": 51.2,
+        "ceiling_height_m": 3.2
+      },
+      "boundary": {
+        "polygon": {
+          "points": [
+            {
+              "x": 8.0,
+              "y": 0.0
+            },
+            {
+              "x": 12.0,
+              "y": 0.0
+            },
+            {
+              "x": 12.0,
+              "y": 4.0
+            },
+            {
+              "x": 8.0,
+              "y": 4.0
+            }
+          ],
+          "order": "counter_clockwise"
+        }
+      }
+    }
+  ],
+  "walls": [
+    {
+      "wall_id": "WAL_MEETING",
+      "name": "Meeting Partition",
+      "level_id": "LVL_02",
+      "space_ids": [
+        "SPC_OPEN",
+        "SPC_MEETING"
+      ],
+      "glb_node_id": "NODE_WALL_MEETING",
+      "length_m": 4.0,
+      "height_m": 3.2,
+      "thickness_m": 0.15,
+      "axis": {
+        "start": {
+          "x": 8.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "end": {
+          "x": 8.0,
+          "y": 0.0,
+          "z": 4.0
+        }
+      },
+      "openings": [
+        "OPN_MEETING"
+      ],
+      "tags": [
+        "glass"
+      ]
+    }
+  ],
+  "openings": [
+    {
+      "opening_id": "OPN_ENTRY",
+      "type": "door",
+      "host_wall_id": "WAL_SOUTH",
+      "glb_node_id": "NODE_DOOR_ENTRY",
+      "width_m": 1.1,
+      "height_m": 2.2,
+      "sill_height_m": 0.0,
+      "head_height_m": 2.2,
+      "offset_from_start_m": 5.45,
+      "swing": {
+        "hinge_side": "left",
+        "direction": "in"
+      }
+    },
+    {
+      "opening_id": "OPN_MEETING",
+      "type": "door",
+      "host_wall_id": "WAL_MEETING",
+      "glb_node_id": "NODE_DOOR_MEETING",
+      "width_m": 1.0,
+      "height_m": 2.2,
+      "sill_height_m": 0.0,
+      "head_height_m": 2.2,
+      "offset_from_start_m": 1.5,
+      "swing": {
+        "hinge_side": "right",
+        "direction": "out"
+      }
+    }
+  ]
+}

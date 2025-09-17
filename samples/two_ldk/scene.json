@@ -1,0 +1,210 @@
+{
+  "schema_version": "0.9.0",
+  "ingest_id": "INGEST_2LDK_001",
+  "project_id": "PRJ_SAMPLE_2LDK",
+  "units": {
+    "linear": "meter",
+    "angular": "degree"
+  },
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z",
+    "handedness": "right"
+  },
+  "levels": [
+    {
+      "level_id": "LVL_01",
+      "name": "Level 1",
+      "elevation_m": 3.0,
+      "height_m": 2.6
+    }
+  ],
+  "spaces": [
+    {
+      "space_id": "SPC_LIVING",
+      "name": "Living/Dining",
+      "function": "living",
+      "level_id": "LVL_01",
+      "glb_node_id": "NODE_FLOOR_LIVING",
+      "dimensions": {
+        "floor_area_m2": 33.0,
+        "volume_m3": 85.8,
+        "ceiling_height_m": 2.6
+      },
+      "boundary": {
+        "polygon": {
+          "points": [
+            {
+              "x": 0.0,
+              "y": 0.0
+            },
+            {
+              "x": 5.5,
+              "y": 0.0
+            },
+            {
+              "x": 5.5,
+              "y": 6.0
+            },
+            {
+              "x": 0.0,
+              "y": 6.0
+            }
+          ],
+          "order": "counter_clockwise"
+        }
+      }
+    },
+    {
+      "space_id": "SPC_BED1",
+      "name": "Bedroom 1",
+      "function": "bedroom",
+      "level_id": "LVL_01",
+      "glb_node_id": "NODE_FLOOR_BED1",
+      "dimensions": {
+        "floor_area_m2": 10.5,
+        "volume_m3": 27.3,
+        "ceiling_height_m": 2.6
+      },
+      "boundary": {
+        "polygon": {
+          "points": [
+            {
+              "x": 5.5,
+              "y": 0.0
+            },
+            {
+              "x": 9.0,
+              "y": 0.0
+            },
+            {
+              "x": 9.0,
+              "y": 3.0
+            },
+            {
+              "x": 5.5,
+              "y": 3.0
+            }
+          ],
+          "order": "counter_clockwise"
+        }
+      }
+    },
+    {
+      "space_id": "SPC_BED2",
+      "name": "Bedroom 2",
+      "function": "bedroom",
+      "level_id": "LVL_01",
+      "glb_node_id": "NODE_FLOOR_BED2",
+      "dimensions": {
+        "floor_area_m2": 10.5,
+        "volume_m3": 27.3,
+        "ceiling_height_m": 2.6
+      },
+      "boundary": {
+        "polygon": {
+          "points": [
+            {
+              "x": 5.5,
+              "y": 3.0
+            },
+            {
+              "x": 9.0,
+              "y": 3.0
+            },
+            {
+              "x": 9.0,
+              "y": 6.0
+            },
+            {
+              "x": 5.5,
+              "y": 6.0
+            }
+          ],
+          "order": "counter_clockwise"
+        }
+      }
+    }
+  ],
+  "walls": [
+    {
+      "wall_id": "WAL_PARTITION_EW",
+      "name": "Living to Bedrooms",
+      "level_id": "LVL_01",
+      "space_ids": [
+        "SPC_LIVING",
+        "SPC_BED1"
+      ],
+      "glb_node_id": "NODE_WALL_PARTITION_EW",
+      "length_m": 6.0,
+      "height_m": 2.6,
+      "thickness_m": 0.12,
+      "axis": {
+        "start": {
+          "x": 5.5,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "end": {
+          "x": 5.5,
+          "y": 0.0,
+          "z": 6.0
+        }
+      },
+      "openings": [
+        "OPN_BED1",
+        "OPN_BED2"
+      ],
+      "tags": [
+        "interior"
+      ]
+    }
+  ],
+  "openings": [
+    {
+      "opening_id": "OPN_ENTRY",
+      "type": "door",
+      "host_wall_id": "WAL_SOUTH",
+      "glb_node_id": "NODE_DOOR_ENTRY",
+      "width_m": 0.9,
+      "height_m": 2.05,
+      "sill_height_m": 0.0,
+      "head_height_m": 2.05,
+      "offset_from_start_m": 1.5,
+      "swing": {
+        "hinge_side": "left",
+        "direction": "in"
+      }
+    },
+    {
+      "opening_id": "OPN_BED1",
+      "type": "door",
+      "host_wall_id": "WAL_PARTITION_EW",
+      "glb_node_id": "NODE_DOOR_BED1",
+      "width_m": 0.8,
+      "height_m": 2.05,
+      "sill_height_m": 0.0,
+      "head_height_m": 2.05,
+      "offset_from_start_m": 1.0,
+      "swing": {
+        "hinge_side": "right",
+        "direction": "in"
+      }
+    },
+    {
+      "opening_id": "OPN_BED2",
+      "type": "door",
+      "host_wall_id": "WAL_PARTITION_EW",
+      "glb_node_id": "NODE_DOOR_BED2",
+      "width_m": 0.8,
+      "height_m": 2.05,
+      "sill_height_m": 0.0,
+      "head_height_m": 2.05,
+      "offset_from_start_m": 4.5,
+      "swing": {
+        "hinge_side": "left",
+        "direction": "in"
+      }
+    }
+  ]
+}

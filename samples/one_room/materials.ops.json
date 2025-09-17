@@ -1,0 +1,35 @@
+{
+  "schema_version": "0.9.0",
+  "ingest_id": "INGEST_ONEROOM_001",
+  "generated_at": "2025-09-17T09:00:00Z",
+  "generator": {
+    "name": "fixture-generator",
+    "version": "0.1.0"
+  },
+  "ops_id": "MAT-ONEROOM-001",
+  "operations": [
+    {
+      "op": "assign_material",
+      "target": {
+        "node_id": "NODE_FLOOR_STUDIO"
+      },
+      "payload": {
+        "material_id": "MAT_FLOOR_OAK",
+        "parameters": {
+          "roughness": 0.4
+        }
+      },
+      "confidence": 0.9
+    },
+    {
+      "op": "assign_material",
+      "target": {
+        "node_id": "NODE_WALL_NORTH"
+      },
+      "payload": {
+        "material_id": "MAT_WALL_PAINT_WHITE"
+      },
+      "confidence": 0.8
+    }
+  ]
+}

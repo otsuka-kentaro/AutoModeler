@@ -1,0 +1,136 @@
+{
+  "schema_version": "0.9.0",
+  "ingest_id": "INGEST_ONEROOM_001",
+  "project_id": "PRJ_SAMPLE_STUDIO",
+  "units": {
+    "linear": "meter",
+    "angular": "degree"
+  },
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z",
+    "handedness": "right"
+  },
+  "levels": [
+    {
+      "level_id": "LVL_00",
+      "name": "Ground Floor",
+      "elevation_m": 0.0,
+      "height_m": 2.6
+    }
+  ],
+  "spaces": [
+    {
+      "space_id": "SPC_STUDIO",
+      "name": "Studio",
+      "function": "living",
+      "level_id": "LVL_00",
+      "glb_node_id": "NODE_FLOOR_STUDIO",
+      "dimensions": {
+        "floor_area_m2": 24.0,
+        "volume_m3": 62.4,
+        "ceiling_height_m": 2.6
+      },
+      "boundary": {
+        "polygon": {
+          "points": [
+            {
+              "x": 0.0,
+              "y": 0.0
+            },
+            {
+              "x": 6.0,
+              "y": 0.0
+            },
+            {
+              "x": 6.0,
+              "y": 4.0
+            },
+            {
+              "x": 0.0,
+              "y": 4.0
+            }
+          ],
+          "order": "counter_clockwise"
+        }
+      }
+    }
+  ],
+  "walls": [
+    {
+      "wall_id": "WAL_WEST",
+      "name": "West Wall",
+      "level_id": "LVL_00",
+      "space_ids": [
+        "SPC_STUDIO"
+      ],
+      "glb_node_id": "NODE_WALL_WEST",
+      "length_m": 4.0,
+      "height_m": 2.6,
+      "thickness_m": 0.12,
+      "axis": {
+        "start": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "end": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 4.0
+        }
+      },
+      "openings": [],
+      "tags": [
+        "exterior"
+      ]
+    },
+    {
+      "wall_id": "WAL_SOUTH",
+      "name": "South Wall",
+      "level_id": "LVL_00",
+      "space_ids": [
+        "SPC_STUDIO"
+      ],
+      "glb_node_id": "NODE_WALL_SOUTH",
+      "length_m": 6.0,
+      "height_m": 2.6,
+      "thickness_m": 0.12,
+      "axis": {
+        "start": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "end": {
+          "x": 6.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      },
+      "openings": [
+        "OPN_ENTRY"
+      ],
+      "tags": [
+        "exterior"
+      ]
+    }
+  ],
+  "openings": [
+    {
+      "opening_id": "OPN_ENTRY",
+      "type": "door",
+      "host_wall_id": "WAL_SOUTH",
+      "glb_node_id": "NODE_DOOR_ENTRY",
+      "width_m": 0.9,
+      "height_m": 2.05,
+      "sill_height_m": 0.0,
+      "head_height_m": 2.05,
+      "offset_from_start_m": 1.5,
+      "swing": {
+        "hinge_side": "left",
+        "direction": "in"
+      }
+    }
+  ]
+}

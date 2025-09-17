@@ -1,0 +1,42 @@
+{
+  "schema_version": "0.9.0",
+  "ingest_id": "INGEST_OFFICE_001",
+  "generated_at": "2025-09-17T09:30:00Z",
+  "generator": {
+    "name": "fixture-generator",
+    "version": "0.1.0"
+  },
+  "ops_id": "MAT-OFFICE-001",
+  "operations": [
+    {
+      "op": "assign_material",
+      "target": {
+        "node_id": "NODE_FLOOR_OPEN"
+      },
+      "payload": {
+        "material_id": "MAT_FLOOR_POLISHED_CONCRETE"
+      }
+    },
+    {
+      "op": "assign_material",
+      "target": {
+        "node_id": "NODE_FLOOR_MEETING"
+      },
+      "payload": {
+        "material_id": "MAT_FLOOR_LOOPPILE"
+      }
+    },
+    {
+      "op": "assign_material",
+      "target": {
+        "node_id": "NODE_WALL_MEETING"
+      },
+      "payload": {
+        "material_id": "MAT_GLASS_CLEAR",
+        "parameters": {
+          "transmission": 0.9
+        }
+      }
+    }
+  ]
+}

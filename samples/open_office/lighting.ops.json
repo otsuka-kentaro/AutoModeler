@@ -1,0 +1,75 @@
+{
+  "schema_version": "0.9.0",
+  "ingest_id": "INGEST_OFFICE_001",
+  "generated_at": "2025-09-17T09:30:00Z",
+  "generator": {
+    "name": "fixture-generator",
+    "version": "0.1.0"
+  },
+  "ops_id": "LGT-OFFICE-001",
+  "operations": [
+    {
+      "op": "set_environment",
+      "target": {},
+      "payload": {
+        "hdri_id": "LGT_HDRI_OVERCAST",
+        "intensity": 1.1,
+        "rotation_deg_y": 90.0
+      }
+    },
+    {
+      "op": "place_light",
+      "target": {
+        "node_id": "NODE_LIGHT_GRID_1"
+      },
+      "payload": {
+        "light_id": "LGT_AMB_1",
+        "type": "area",
+        "transform": {
+          "position": {
+            "x": 4.0,
+            "y": 2.9000000000000004,
+            "z": 4.0
+          },
+          "rotation_deg": {
+            "x": 90.0,
+            "y": 0.0,
+            "z": 0.0
+          }
+        },
+        "intensity_lux": 900.0,
+        "color_kelvin": 4000,
+        "range_m": 8.0
+      }
+    },
+    {
+      "op": "place_light",
+      "target": {
+        "node_id": "NODE_LIGHT_MEETING"
+      },
+      "payload": {
+        "light_id": "LGT_MEETING",
+        "type": "spot",
+        "transform": {
+          "position": {
+            "x": 10.0,
+            "y": 2.9000000000000004,
+            "z": 2.0
+          },
+          "rotation_deg": {
+            "x": 90.0,
+            "y": 0.0,
+            "z": 0.0
+          }
+        },
+        "intensity_lux": 700.0,
+        "color_kelvin": 3500,
+        "range_m": 6.0,
+        "spot": {
+          "inner_deg": 30.0,
+          "outer_deg": 45.0
+        }
+      }
+    }
+  ]
+}

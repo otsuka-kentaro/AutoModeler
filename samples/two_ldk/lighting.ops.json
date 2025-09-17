@@ -1,0 +1,75 @@
+{
+  "schema_version": "0.9.0",
+  "ingest_id": "INGEST_2LDK_001",
+  "generated_at": "2025-09-17T09:15:00Z",
+  "generator": {
+    "name": "fixture-generator",
+    "version": "0.1.0"
+  },
+  "ops_id": "LGT-2LDK-001",
+  "operations": [
+    {
+      "op": "set_environment",
+      "target": {},
+      "payload": {
+        "hdri_id": "LGT_HDRI_WARM_SUNSET",
+        "intensity": 1.0,
+        "rotation_deg_y": 0.0
+      }
+    },
+    {
+      "op": "place_light",
+      "target": {
+        "node_id": "NODE_LIGHT_LIVING"
+      },
+      "payload": {
+        "light_id": "LGT_LIVING_MAIN",
+        "type": "spot",
+        "transform": {
+          "position": {
+            "x": 2.75,
+            "y": 2.4,
+            "z": 3.0
+          },
+          "rotation_deg": {
+            "x": 90.0,
+            "y": 0.0,
+            "z": 0.0
+          }
+        },
+        "intensity_lux": 600.0,
+        "color_kelvin": 3200,
+        "range_m": 6.0,
+        "spot": {
+          "inner_deg": 35.0,
+          "outer_deg": 55.0
+        }
+      }
+    },
+    {
+      "op": "place_light",
+      "target": {
+        "node_id": "NODE_LIGHT_CORRIDOR"
+      },
+      "payload": {
+        "light_id": "LGT_CORRIDOR",
+        "type": "point",
+        "transform": {
+          "position": {
+            "x": 5.5,
+            "y": 2.4,
+            "z": 3.0
+          },
+          "rotation_deg": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          }
+        },
+        "intensity_lux": 350.0,
+        "color_kelvin": 4000,
+        "range_m": 4.5
+      }
+    }
+  ]
+}

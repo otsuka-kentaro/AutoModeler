@@ -1,0 +1,41 @@
+{
+  "schema_version": "0.9.0",
+  "ingest_id": "INGEST_ONEROOM_001",
+  "generated_at": "2025-09-17T09:00:00Z",
+  "generator": {
+    "name": "fixture-generator",
+    "version": "0.1.0"
+  },
+  "ops_id": "FUR-ONEROOM-001",
+  "operations": [
+    {
+      "op": "place_asset",
+      "target": {
+        "node_id": "NODE_SLOT_SOFA"
+      },
+      "payload": {
+        "asset_id": "FUR_SOFA_2S",
+        "instance_id": "FUR_INST_SOFA001",
+        "transform": {
+          "position": {
+            "x": 2.2,
+            "y": 0.0,
+            "z": 1.2
+          },
+          "rotation_deg": {
+            "x": 0.0,
+            "y": 90.0,
+            "z": 0.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          }
+        },
+        "anchor_node_id": "NODE_SLOT_SOFA"
+      },
+      "confidence": 0.85
+    }
+  ]
+}
